@@ -11,8 +11,8 @@
 // https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/material/drawer.dart
 
 import 'dart:math';
-import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Signature for the callback that's called when a [InnerDrawer] is
 /// opened or closed.
