@@ -35,8 +35,6 @@ enum InnerDrawerAnimation {
   quadratic,
 }
 
-//width before initState
-const double _kWidth = 400;
 const double _kMinFlingVelocity = 365.0;
 const double _kEdgeDragWidth = 20.0;
 const Duration _kBaseSettleDuration = Duration(milliseconds: 246);
@@ -141,8 +139,6 @@ class InnerDrawerState extends State<InnerDrawer> with SingleTickerProviderState
   ColorTween _colorTransitionChild = ColorTween(begin: Colors.transparent, end: Colors.black54);
   ColorTween _colorTransitionScaffold = ColorTween(begin: Colors.black54, end: Colors.transparent);
 
-  double _initWidth = _kWidth;
-  Orientation _orientation = Orientation.portrait;
   InnerDrawerDirection? _position;
 
   @override
@@ -237,23 +233,10 @@ class InnerDrawerState extends State<InnerDrawer> with SingleTickerProviderState
 
   final GlobalKey _drawerKey = GlobalKey();
 
-  double get _width {
-    return _initWidth;
-  }
+  double get _width => MediaQuery.sizeOf(context).width;
 
   double get _velocity {
     return widget.velocity;
-  }
-
-  /// get width of screen after initState
-  void _updateWidth() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      double width = MediaQuery.of(context).size.width;
-      if (width > 250)
-        setState(() {
-          _initWidth = width;
-        });
-    });
   }
 
   bool _previouslyOpened = false;
@@ -532,12 +515,6 @@ class InnerDrawerState extends State<InnerDrawer> with SingleTickerProviderState
   @override
   Widget build(BuildContext context) {
     //assert(debugCheckHasMaterialLocalizations(context));
-
-    /// initialize the correct width
-    if (_initWidth == 400 || MediaQuery.of(context).orientation != _orientation) {
-      _updateWidth();
-      _orientation = MediaQuery.of(context).orientation;
-    }
 
     /// wFactor depends of offset and is used by the second Align that contains the Scaffold
     final double offset = 0.5 - _offset * 0.5;
